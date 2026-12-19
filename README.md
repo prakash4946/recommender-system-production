@@ -21,7 +21,8 @@ sampling noise. 32 train / 8 held-out test positives per user.
     item-embedding index — the small-scale stand-in for an ANN index
     (FAISS/ScaNN) in production.
   - `FeatureRanker`: logistic regression (manual gradient descent) over
-    [retrieval score, log popularity, category affinity, item quality].
+    [retrieval score, log popularity, category affinity estimated
+    from train history, item interaction rate].
   - Recall@k, NDCG@k and per-user latency measurement.
 - `demo.py` — retrieve 50 candidates → rank → serve top 10; compares
   popularity baseline, retrieval-only, and the full pipeline.
@@ -38,13 +39,13 @@ python3 -m unittest discover -s tests -v
 
 BPR loss fell from 0.6936 to 0.0677 over 60 epochs.
 Ranker weights (standardised features: retrieval, log-popularity,
-category affinity, quality): [2.565, 0.19, 0.306, 0.065].
+category affinity from history, item interaction rate): [2.528, 0.195, 0.378, 0.072].
 
 | System | Recall@10 | NDCG@10 | Latency ms/user |
 |---|---|---|---|
-| Popularity baseline | 0.0819 | 0.0865 | 0.07 |
-| Retrieval only | 0.0875 | 0.0913 | 0.175 |
-| Retrieval + ranker | 0.1091 | 0.1141 | 0.215 |
+| Popularity baseline | 0.0819 | 0.0865 | 0.195 |
+| Retrieval only | 0.0875 | 0.0913 | 0.298 |
+| Retrieval + ranker | 0.1062 | 0.1123 | 0.495 |
 
 Latency is exact search over 600 items on this machine, measured in the
 demo; it is not comparable to ANN serving at catalogue scale.

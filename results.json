@@ -3,30 +3,30 @@
   "bpr_loss_first_epoch": 0.6936,
   "bpr_loss_last_epoch": 0.0677,
   "ranker_weights_standardised": [
-    2.565,
-    0.19,
-    0.306,
-    0.065
+    2.528,
+    0.195,
+    0.378,
+    0.072
   ],
   "ranker_feature_order": [
     "retrieval_score",
     "log_popularity",
-    "category_affinity",
-    "item_quality"
+    "category_affinity_from_history",
+    "item_interaction_rate"
   ],
   "popularity_baseline": {
     "recall@10": 0.0819,
     "ndcg@10": 0.0865,
-    "mean_latency_ms_per_user": 0.07
+    "mean_latency_ms_per_user": 0.195
   },
   "retrieval_only": {
     "recall@10": 0.0875,
     "ndcg@10": 0.0913,
-    "mean_latency_ms_per_user": 0.175
+    "mean_latency_ms_per_user": 0.298
   },
   "retrieval_plus_ranker": {
-    "recall@10": 0.1091,
-    "ndcg@10": 0.1141,
-    "mean_latency_ms_per_user": 0.215
+    "recall@10": 0.1062,
+    "ndcg@10": 0.1123,
+    "mean_latency_ms_per_user": 0.495
   }
 }

@@ -8,7 +8,8 @@ Candidate generation is an exact inner-product index over item embeddings
 (the small-scale stand-in for an ANN index such as FAISS/ScaNN).
 
 Ranking stage: a logistic-regression scorer over candidate features
-[retrieval score, log popularity, category affinity, item quality],
+[retrieval score, log popularity, category affinity from history,
+item interaction rate],
 trained by full-batch gradient descent on train positives vs sampled
 negatives. This mirrors production systems where retrieval optimises
 recall and a feature-rich ranker optimises ordering.

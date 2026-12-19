@@ -16,12 +16,23 @@ CANDIDATES = 50
 K = 10
 
 
-def candidate_features(model, data, user, items):
+def category_affinity(data):
+    """User-category affinity estimated from train history only (no leakage
+    of the generator's true preferences into the ranker)."""
+    aff = np.zeros((data["n_users"], 8))
+    for u, items in data["train"].items():
+        for i in items:
+            aff[u, data["item_category"][i]] += 1
+        aff[u] /= max(1, len(items))
+    return aff
+
+
+def candidate_features(model, data, affinity, user, items):
     retrieval = model.item_emb[items] @ model.user_emb[user]
     return FeatureRanker.features(
         retrieval, data["popularity"][items],
-        data["user_pref"][user, data["item_category"][items]],
-        data["item_quality"][items])
+        affinity[user, data["item_category"][items]],
+        data["popularity"][items] / data["n_users"])
 
 
 def main() -> None:
@@ -31,12 +42,13 @@ def main() -> None:
     print(f"BPR loss: {losses[0]:.4f} -> {losses[-1]:.4f}")
 
     # Train ranker on train positives vs random negatives.
+    affinity = category_affinity(data)
     rng = np.random.default_rng(9)
     X_rows, y_rows = [], []
     for u, items in data["train"].items():
         pos = sorted(items)
         neg = [int(rng.integers(data["n_items"])) for _ in pos]
-        X_rows.append(candidate_features(model, data, u, np.array(pos + neg)))
+        X_rows.append(candidate_features(model, data, affinity, u, np.array(pos + neg)))
         y_rows.append(np.array([1] * len(pos) + [0] * len(neg), dtype=float))
     ranker = FeatureRanker()
     ranker.fit(np.vstack(X_rows), np.concatenate(y_rows))
@@ -46,7 +58,7 @@ def main() -> None:
 
     def full_pipeline(u):
         cands = model.retrieve(u, CANDIDATES, exclude=data["train"][u])
-        scores = ranker.score(candidate_features(model, data, u, np.array(cands)))
+        scores = ranker.score(candidate_features(model, data, affinity, u, np.array(cands)))
         return [cands[i] for i in np.argsort(-scores)][:K]
 
     popularity_order = np.argsort(-data["popularity"]).tolist()
@@ -60,7 +72,7 @@ def main() -> None:
         "bpr_loss_last_epoch": round(losses[-1], 4),
         "ranker_weights_standardised": [round(float(x), 3) for x in ranker.w],
         "ranker_feature_order": ["retrieval_score", "log_popularity",
-                                 "category_affinity", "item_quality"],
+                                 "category_affinity_from_history", "item_interaction_rate"],
         "popularity_baseline": evaluate(popularity_baseline, data, K),
         "retrieval_only": evaluate(retrieval_only, data, K),
         "retrieval_plus_ranker": evaluate(full_pipeline, data, K),
