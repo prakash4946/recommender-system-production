@@ -1,0 +1,32 @@
+{
+  "data": "synthetic implicit feedback (400 users, 600 items, 32 train / 8 test positives per user)",
+  "bpr_loss_first_epoch": 0.6936,
+  "bpr_loss_last_epoch": 0.0677,
+  "ranker_weights_standardised": [
+    2.565,
+    0.19,
+    0.306,
+    0.065
+  ],
+  "ranker_feature_order": [
+    "retrieval_score",
+    "log_popularity",
+    "category_affinity",
+    "item_quality"
+  ],
+  "popularity_baseline": {
+    "recall@10": 0.0819,
+    "ndcg@10": 0.0865,
+    "mean_latency_ms_per_user": 0.07
+  },
+  "retrieval_only": {
+    "recall@10": 0.0875,
+    "ndcg@10": 0.0913,
+    "mean_latency_ms_per_user": 0.175
+  },
+  "retrieval_plus_ranker": {
+    "recall@10": 0.1091,
+    "ndcg@10": 0.1141,
+    "mean_latency_ms_per_user": 0.215
+  }
+}
