@@ -38,7 +38,7 @@ def candidate_features(model, data, affinity, user, items):
 def main() -> None:
     data = make_interactions()
     model = TwoTowerRetrieval(data["n_users"], data["n_items"], dim=32)
-    losses = model.train_bpr(data["train"], epochs=60)
+    losses = model.train_bpr(data["train"], epochs=30)
     print(f"BPR loss: {losses[0]:.4f} -> {losses[-1]:.4f}")
 
     # Train ranker on train positives vs random negatives.

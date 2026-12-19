@@ -37,15 +37,15 @@ python3 -m unittest discover -s tests -v
 
 ## Actual results (from `python3 demo.py`, see `results.json`)
 
-BPR loss fell from 0.6936 to 0.0677 over 60 epochs.
+BPR loss fell from 0.6936 to 0.1061 over 30 epochs.
 Ranker weights (standardised features: retrieval, log-popularity,
-category affinity from history, item interaction rate): [2.528, 0.195, 0.378, 0.072].
+category affinity from history, item interaction rate): [2.398, 0.123, 0.395, 0.009].
 
 | System | Recall@10 | NDCG@10 | Latency ms/user |
 |---|---|---|---|
-| Popularity baseline | 0.0819 | 0.0865 | 0.195 |
-| Retrieval only | 0.0875 | 0.0913 | 0.298 |
-| Retrieval + ranker | 0.1062 | 0.1123 | 0.495 |
+| Popularity baseline | 0.0819 | 0.0865 | 0.205 |
+| Retrieval only | 0.0916 | 0.0952 | 0.492 |
+| Retrieval + ranker | 0.1019 | 0.1063 | 0.493 |
 
 Latency is exact search over 600 items on this machine, measured in the
 demo; it is not comparable to ANN serving at catalogue scale.

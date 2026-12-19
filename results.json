@@ -1,12 +1,12 @@
 {
   "data": "synthetic implicit feedback (400 users, 600 items, 32 train / 8 test positives per user)",
   "bpr_loss_first_epoch": 0.6936,
-  "bpr_loss_last_epoch": 0.0677,
+  "bpr_loss_last_epoch": 0.1061,
   "ranker_weights_standardised": [
-    2.528,
-    0.195,
-    0.378,
-    0.072
+    2.398,
+    0.123,
+    0.395,
+    0.009
   ],
   "ranker_feature_order": [
     "retrieval_score",
@@ -17,16 +17,16 @@
   "popularity_baseline": {
     "recall@10": 0.0819,
     "ndcg@10": 0.0865,
-    "mean_latency_ms_per_user": 0.195
+    "mean_latency_ms_per_user": 0.205
   },
   "retrieval_only": {
-    "recall@10": 0.0875,
-    "ndcg@10": 0.0913,
-    "mean_latency_ms_per_user": 0.298
+    "recall@10": 0.0916,
+    "ndcg@10": 0.0952,
+    "mean_latency_ms_per_user": 0.492
   },
   "retrieval_plus_ranker": {
-    "recall@10": 0.1062,
-    "ndcg@10": 0.1123,
-    "mean_latency_ms_per_user": 0.495
+    "recall@10": 0.1019,
+    "ndcg@10": 0.1063,
+    "mean_latency_ms_per_user": 0.493
   }
 }
