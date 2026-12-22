@@ -30,15 +30,25 @@ class TwoTowerRetrieval:
                   reg: float = 1e-4, seed: int = 5) -> list[float]:
         """BPR: maximise log sigmoid(score(pos) - score(neg)) per triple."""
         rng = np.random.default_rng(seed)
-        pairs = [(u, i) for u, items in train.items() for i in items]
+        # Precompute each user's negative candidates once. Rejection
+        # sampling (retry until neg not in train[u]) never terminates
+        # for a dense user who has interacted with every item, and is
+        # arbitrarily slow as density approaches 100%.
+        candidates = {
+            u: np.array([i for i in range(self.n_items) if i not in items],
+                        dtype=int)
+            for u, items in train.items()
+        }
+        pairs = [(u, i) for u, items in train.items() for i in items
+                 if len(candidates[u]) > 0]
+        if not pairs:
+            return []
         losses = []
         for _ in range(epochs):
             rng.shuffle(pairs)
             total = 0.0
             for u, pos in pairs:
-                neg = int(rng.integers(self.n_items))
-                while neg in train[u]:
-                    neg = int(rng.integers(self.n_items))
+                neg = int(candidates[u][rng.integers(len(candidates[u]))])
                 xu, xp, xn = self.user_emb[u], self.item_emb[pos], self.item_emb[neg]
                 diff = float(xu @ xp - xu @ xn)
                 g = 1.0 / (1.0 + np.exp(diff))  # d(-log sigmoid(diff))/d(diff) = -g
